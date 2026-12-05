@@ -1,0 +1,154 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DATABASE_URL_UNPOOLED")
+}
+
+model Artist {
+  id            String   @id @default(cuid())
+  name          String   @unique
+  imageUrl      String?
+  coverImageUrl String?
+  createdAt     DateTime @default(now())
+
+  events Event[]
+}
+
+model Venue {
+  id             String   @id @default(cuid())
+  name           String
+  normalizedName String
+  district       String
+  province       String
+  createdAt      DateTime @default(now())
+
+  events       Event[]
+  eventReviews EventReview[]
+
+  @@unique([normalizedName, province])
+  @@index([normalizedName, province])
+}
+
+model Event {
+  id        String   @id @default(cuid())
+  artistId  String
+  venueId   String
+  eventDate DateTime
+  timeText  String?
+  posterUrl String?
+  notes     String?
+  organizer String?
+  createdAt DateTime @default(now())
+
+  artist       Artist        @relation(fields: [artistId], references: [id], onDelete: Cascade)
+  venue        Venue         @relation(fields: [venueId], references: [id], onDelete: Cascade)
+  favorites    Favorite[]
+  eventReviews EventReview[]
+
+  @@index([artistId])
+  @@index([venueId])
+  @@index([eventDate])
+}
+
+model User {
+  id              String     @id @default(cuid())
+  username        String     @unique
+  displayName     String
+  passwordHash    String
+  role            String     @default("USER")
+  bio             String     @default("")
+  avatarColor     String     @default("#A3E635")
+  clubName        String?
+  favoriteArtists String     @default("[]")
+  concertVibes    String     @default("[]")
+  anthemSong      String?
+  cardTheme       String     @default("lime-arena")
+  avatarConfig    String?
+  createdAt       DateTime   @default(now())
+
+  favorites     Favorite[]
+  cardFavorites CardFavorite[]
+  eventReviews  EventReview[]
+}
+
+model Favorite {
+  id        String   @id @default(cuid())
+  userId    String
+  eventId   String
+  createdAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, eventId])
+  @@index([userId])
+  @@index([eventId])
+}
+
+model SpecialEvent {
+  id            String   @id @default(cuid())
+  title         String
+  coverImageUrl String?
+  startDate     DateTime
+  endDate       DateTime
+  venueName     String
+  district      String   @default("")
+  province      String
+  lat           Float?
+  lng           Float?
+  lineup        String
+  dailyLineup   String   @default("[]")
+  description   String   @default("")
+  organizer     String?
+  createdAt     DateTime @default(now())
+
+  eventReviews EventReview[]
+
+  @@index([startDate])
+  @@index([province])
+}
+
+model CardFavorite {
+  id         String   @id @default(cuid())
+  userId     String
+  targetType String   // "ARTIST" | "SPECIAL_EVENT"
+  targetId   String
+  createdAt  DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, targetType, targetId])
+  @@index([userId])
+}
+
+model EventReview {
+  id              String   @id @default(cuid())
+  userId          String
+  targetType      String   // "EVENT" | "SPECIAL_EVENT"
+  eventId         String?
+  specialEventId  String?
+  taggedArtistIds String   @default("[]") // JSON array of Artist IDs
+  venueName       String
+  venueId         String?
+  organizerTag    String?
+  rating          Int
+  artistVibeTags  String   @default("[]") // JSON array of strings
+  venueVibeTags   String   @default("[]") // JSON array of strings
+  comment         String
+  createdAt       DateTime @default(now())
+
+  user         User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  event        Event?        @relation(fields: [eventId], references: [id], onDelete: SetNull)
+  specialEvent SpecialEvent? @relation(fields: [specialEventId], references: [id], onDelete: SetNull)
+  venue        Venue?        @relation(fields: [venueId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+  @@index([eventId])
+  @@index([specialEventId])
+  @@index([venueId])
+  @@index([createdAt])
+}

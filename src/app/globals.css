@@ -1,0 +1,245 @@
+@import "tailwindcss";
+
+:root {
+  --stage-bg: #09090b;
+  --stage-surface: #141418;
+  --stage-surface-elevated: #1c1c22;
+  --stage-border: rgba(255, 255, 255, 0.09);
+  --stage-ink: #f4f4f5;
+  --stage-ink-muted: #a1a1aa;
+  --stage-accent: #ff5f1f;
+  --stage-accent-warm: #f97316;
+  --stage-accent-pink: #ec4899;
+  --stage-accent-violet: #8b5cf6;
+  --stage-accent-cyan: #06b6d4;
+}
+
+@theme inline {
+  --color-background: var(--stage-bg);
+  --color-foreground: var(--stage-ink);
+  --font-sans: var(--font-prompt), "Prompt", system-ui, sans-serif;
+}
+
+html {
+  background-color: var(--stage-bg);
+  color: var(--stage-ink);
+  color-scheme: dark;
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--stage-bg);
+  background-image:
+    radial-gradient(ellipse 65% 45% at 15% 0%, rgba(255, 95, 31, 0.065) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 45% at 88% 8%, rgba(139, 92, 246, 0.055) 0%, transparent 72%),
+    radial-gradient(ellipse 70% 40% at 50% 100%, rgba(6, 182, 212, 0.035) 0%, transparent 75%);
+  color: var(--stage-ink);
+  font-family: var(--font-prompt), "Prompt", system-ui, sans-serif;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dark Editorial Elevated Card */
+.clay-card {
+  background: var(--stage-surface);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+  transition: border-color 300ms ease-out, box-shadow 300ms ease-out;
+}
+
+/* Dark Inset Input / Pill Surface */
+.clay-inset-pill {
+  background: #101014;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 9999px;
+  color: #f4f4f5;
+}
+
+/* Dark Editorial Neutral Button */
+.clay-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: #1c1c22;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #f4f4f5;
+  font-weight: 600;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    transform 160ms ease;
+  cursor: pointer;
+}
+
+.clay-button:hover {
+  background: #27272f;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.clay-button:active {
+  transform: scale(0.98);
+}
+
+/* Dark Editorial Primary Accent Button (Smooth Tangerine Gradient) */
+.clay-button-lime {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #ff5f1f 0%, #f97316 58%, #ec4899 100%);
+  color: #ffffff;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 26px rgba(255, 95, 31, 0.24);
+  transition:
+    filter 280ms ease-out,
+    transform 280ms ease-out,
+    box-shadow 280ms ease-out;
+  cursor: pointer;
+}
+
+.clay-button-lime:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 30px rgba(255, 95, 31, 0.32);
+}
+
+.clay-button-lime:active {
+  transform: scale(0.98);
+}
+
+/* Dark Editorial Ticket Card (for /search and /u/[username]) */
+.ticket-card {
+  position: relative;
+  border-radius: 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 95, 31, 0.32) 0%, rgba(139, 92, 246, 0.26) 100%);
+  padding: 1px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.ticket-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.52);
+}
+
+.ticket-card-inner {
+  border-radius: calc(1.5rem - 1px);
+  background: #141418;
+}
+
+/* Floating Navigation Capsule (Obsidian Glass) */
+.clay-nav-capsule {
+  background: rgba(20, 20, 24, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.55);
+}
+
+/* High-Contrast Active Nav / Filter Pill */
+.clay-nav-active {
+  background: linear-gradient(135deg, #ff5f1f 0%, #f97316 100%);
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 22px rgba(255, 95, 31, 0.28);
+  transition: all 280ms ease-out;
+}
+
+/* Accent Dots */
+.clay-dot-lime {
+  background: linear-gradient(135deg, #ff5f1f 0%, #f59e0b 100%);
+  box-shadow: 0 0 12px rgba(255, 95, 31, 0.65);
+}
+
+.clay-dot-coral {
+  background: linear-gradient(135deg, #ec4899 0%, #f43f5e 100%);
+  box-shadow: 0 0 10px rgba(236, 72, 153, 0.5);
+}
+
+.clay-dot-lavender {
+  background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%);
+  box-shadow: 0 0 10px rgba(139, 92, 246, 0.5);
+}
+
+/* Dark Stage Map Viewport */
+.clay-overworld-viewport {
+  background:
+    radial-gradient(circle at 50% 42%, #181820 0%, #101015 62%, #0a0a0d 100%);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+@keyframes tour-dash-flow {
+  from {
+    stroke-dashoffset: 36;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.tour-route-dash {
+  animation: tour-dash-flow 1.35s linear infinite;
+}
+
+@keyframes overworld-pin-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.overworld-pin-bob {
+  animation: overworld-pin-bob 2.6s ease-in-out infinite;
+}
+
+@keyframes radar-pulse-ring {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.85;
+  }
+  70% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.35);
+    opacity: 0;
+  }
+}
+
+.radar-pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: radar-pulse-ring 2.1s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes eq-bounce {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.eq-bar {
+  transform-origin: bottom;
+  animation: eq-bounce 1.05s ease-in-out infinite;
+}
